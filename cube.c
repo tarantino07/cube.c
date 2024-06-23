@@ -30,7 +30,10 @@ int distanceFromCam = 100;
 float horizontalOffset;
 float K1 = 40;
 
-float incrementSpeed = 0.6;
+// Default value: `0.6`
+// Transaprent value: `2.0`
+// Setting incrementSpeed to `2.0` results in an illusion to the eye, where the cube seems to be transparent-like
+float incrementSpeed = 2.0;
 
 float x, y, z;
 float ooz;
@@ -78,7 +81,7 @@ int main() {
     memset(zBuffer, 0, width * height * 4);
     cubeWidth = 20;
     horizontalOffset = -2 * cubeWidth;
-    // first cube
+    // First cube (size: Large)
     for (float cubeX = -cubeWidth; cubeX < cubeWidth; cubeX += incrementSpeed) {
       for (float cubeY = -cubeWidth; cubeY < cubeWidth;
            cubeY += incrementSpeed) {
@@ -92,7 +95,7 @@ int main() {
     }
     cubeWidth = 10;
     horizontalOffset = 1 * cubeWidth;
-    // second cube
+    // Second cube (size: Medium)
     for (float cubeX = -cubeWidth; cubeX < cubeWidth; cubeX += incrementSpeed) {
       for (float cubeY = -cubeWidth; cubeY < cubeWidth;
            cubeY += incrementSpeed) {
@@ -106,7 +109,7 @@ int main() {
     }
     cubeWidth = 5;
     horizontalOffset = 8 * cubeWidth;
-    // third cube
+    // Third cube (size: Small)
     for (float cubeX = -cubeWidth; cubeX < cubeWidth; cubeX += incrementSpeed) {
       for (float cubeY = -cubeWidth; cubeY < cubeWidth;
            cubeY += incrementSpeed) {
